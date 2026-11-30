@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
-import 'package:flutter_wisata_candi_2627_51/providers/favorite_provider.dart';
+// import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
+// import 'package:flutter_wisata_candi_2627_51/providers/favorite_provider.dart';
 import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -31,10 +31,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final favoriteCount =
-    context.watch<FavoriteProvider>().count;
+    // final favoriteCount =
+    // context.watch<FavoriteProvider>().count;
 
-    final auth = context.watch<AuthProvider>();
+    // final auth = context.watch<AuthProvider>();
 
     return Scaffold(
       body: Stack(
@@ -116,14 +116,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Text("Favorit", style: TextStyle(fontSize: 18 , fontWeight: FontWeight.bold),)
                     ],)
                   ),
-                  Expanded(child: Text(favoriteCount > 0 ? '$favoriteCount' : '', style: TextStyle(fontSize: 18),))
+                  Expanded(child: Text(favoriteCandiCount > 0 ? '$favoriteCandiCount' : '', style: TextStyle(fontSize: 18),))
+                
                 ],
               ),
               SizedBox(height: 4,),
               Divider(color: Colors.deepPurple,),
               SizedBox(height: 16,),
-              auth.isSignedIn
-              ? TextButton(onPressed: () { context.read<AuthProvider>().signOut();}, child: const Text('Signed Out'))
+              // auth.isSignedIn
+               isSignedIn
+              ? TextButton(onPressed: () { 
+                // context.read<AuthProvider>().signOut();
+                }, child: const Text('Signed Out'))
               : TextButton(onPressed: () { signIn();}, child: const Text('Signed In'))
               //Todo 4 Profile Action
             ],
